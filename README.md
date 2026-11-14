@@ -74,7 +74,7 @@ python eval_val.py ../$ZIP ../runs/std_w_s75 ../runs/std_s75 ../runs/common_s75 
 
 Plastic power of the DDD data (Section 3.4, Fig. 1): `python NN_Codes/ddd_plastic_power.py $ZIP figures`
 
-**Fully reversed surrogate:** open `NN_Codes/cyclicr_v1.ipynb` with `fullyreversedcyclicloading9runs.zip` and `10mpa_1cycles_2e13csv_1.238e12.csv` in the working directory. Run the five-input cell and the four-input cell with `SEED` = 42, 75 and 100, then the plotting cell for Fig. 9 (seed 75). The test run is never used for normalisation, training, learning-rate scheduling or checkpoint selection.
+**Fully reversed surrogate:** open `NN_Codes/cyclicr_v1.ipynb` with `fullyreversedcyclicloading9runs.zip` and `10mpa_1cycles_2e13csv_1.238e12.csv` in the working directory. Run the five-input cell  `SEED` = 42, 75 and 100, then the plotting cell for Fig. 9 (seed 75). The test run is never used for normalisation, training, learning-rate scheduling or checkpoint selection.
 
 Fig. 4: set `CSV` in `NN_Codes/plot_fully_reversed.py` to `…1e13csv_1.43e12.csv` and run it.
 
