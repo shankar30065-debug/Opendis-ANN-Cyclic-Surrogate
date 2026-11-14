@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+_data/
+_grid/
+.ipynb_checkpoints/

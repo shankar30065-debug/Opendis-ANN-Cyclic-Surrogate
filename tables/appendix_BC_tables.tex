@@ -1,0 +1,38 @@
+% ---------------- Appendix B ----------------
+\begin{table}[h]\centering
+\caption{Scalings of the plastic-flow one-step loss, compared at seed 75 with everything else unchanged. $s_\alpha$: training-set standard deviation of component $\alpha$; $\bar{s}$: common scale of Eq.~(15). Validation error: mean relative rollout error in $\varepsilon^p_{eq}$ over the eight validation runs (used for the choice). Test error and $R^2$: 16 test runs, given for completeness.}
+\label{tab:lossB}
+\begin{tabular}{lcccccc}\hline
+Residual in the Huber loss & $\delta$ & Val.\ $\bar{e}_{\varepsilon^p_{eq}}$ (\%) & Test $\bar{e}_{\varepsilon^p_{eq}}$ (\%) & Test $\bar{e}_{\rho}$ (\%) & $R^2(D^p_{yz})$ & $R^2(D^p_{xz})$ \\ \hline
+$(\hat{y}_\alpha-y_\alpha)$, divided by $\bar{s}$ [Eq.~(15)] & $1~\mathrm{s}^{-1}$ & 7.3 & 6.6 & 2.24 & 0.48 & 0.69 \\
+$(\hat{y}_\alpha-y_\alpha)/\bar{s}$ & 1 & 11.5 & 10.5 & 2.65 & 0.36 & 0.66 \\
+$(\hat{y}_\alpha-y_\alpha)/s_\alpha$ & 1 & 15.7 & 20.7 & 2.58 & 0.46 & 0.63 \\
+$(\hat{y}_\alpha-y_\alpha)/s_\alpha$, weighted by $1/s_\alpha$ & 1 & 27.3 & 32.7 & 2.50 & 0.37 & 0.61 \\
+\hline\end{tabular}\end{table}
+
+% ---------------- Appendix C ----------------
+\begin{table}[h]\centering\small
+\caption{Rollout errors (\%) of each monotonic test run, fully coupled rollout, mean $\pm$ standard deviation over seeds 42, 75 and 120: mean and maximum relative error in $\varepsilon^p_{eq}$ (maximum over points with $\varepsilon^p_{eq}\ge\varepsilon_{\mathrm{floor}}$) and in $\rho$. Last row: mean over the 16 runs (for the maxima, the mean of the per-run maxima).}
+\label{tab:C1}
+\begin{tabular}{lccccccc}\hline
+Mode & Target & Rate & $\rho_0$ & $\bar{e}_{\varepsilon^p_{eq}}$ & $\hat{e}_{\varepsilon^p_{eq}}$ & $\bar{e}_{\rho}$ & $\hat{e}_{\rho}$ \\
+ & (MPa) & ($\times10^{7}$ MPa/s) & ($\times10^{12}$ m$^{-2}$) & & & & \\ \hline
+Uniaxial & 40 & 4 & 1.43 & 8.36 $\pm$ 2.87 & 18.26 $\pm$ 7.04 & 2.54 $\pm$ 0.22 & 6.29 $\pm$ 0.75 \\
+Shear & 40 & 4 & 1.43 & 7.33 $\pm$ 1.49 & 15.38 $\pm$ 5.81 & 2.42 $\pm$ 0.15 & 5.31 $\pm$ 0.46 \\
+Uniaxial & 40 & 6 & 1.43 & 4.03 $\pm$ 1.71 & 11.21 $\pm$ 7.25 & 1.70 $\pm$ 0.19 & 4.60 $\pm$ 0.67 \\
+Shear & 40 & 6 & 1.43 & 4.02 $\pm$ 0.64 & 10.60 $\pm$ 1.23 & 1.03 $\pm$ 0.10 & 2.40 $\pm$ 0.25 \\
+Uniaxial & 40 & 8 & 1.43 & 7.26 $\pm$ 0.88 & 13.24 $\pm$ 2.09 & 1.51 $\pm$ 0.08 & 4.13 $\pm$ 0.23 \\
+Shear & 40 & 8 & 1.43 & 6.51 $\pm$ 0.63 & 12.31 $\pm$ 2.08 & 1.42 $\pm$ 0.35 & 4.45 $\pm$ 0.83 \\
+Uniaxial & 40 & 6 & 2.05 & 4.88 $\pm$ 1.31 & 9.79 $\pm$ 1.64 & 2.54 $\pm$ 0.15 & 5.95 $\pm$ 0.68 \\
+Shear & 40 & 6 & 2.05 & 6.21 $\pm$ 2.25 & 13.29 $\pm$ 5.09 & 2.38 $\pm$ 0.29 & 5.05 $\pm$ 0.55 \\
+Uniaxial & 40 & 6 & 0.957 & 8.80 $\pm$ 2.54 & 15.18 $\pm$ 6.77 & 2.05 $\pm$ 0.17 & 9.05 $\pm$ 0.50 \\
+Shear & 40 & 6 & 0.957 & 9.28 $\pm$ 1.09 & 10.03 $\pm$ 1.53 & 1.34 $\pm$ 0.28 & 6.60 $\pm$ 0.94 \\
+Uniaxial & 30 & 8 & 2.05 & 5.02 $\pm$ 0.30 & 8.52 $\pm$ 2.31 & 1.71 $\pm$ 0.14 & 4.77 $\pm$ 0.45 \\
+Shear & 30 & 8 & 2.05 & 5.24 $\pm$ 0.89 & 13.67 $\pm$ 3.30 & 2.13 $\pm$ 0.17 & 5.87 $\pm$ 0.67 \\
+Uniaxial & 50 & 8 & 0.957 & 12.09 $\pm$ 1.99 & 22.63 $\pm$ 3.71 & 6.34 $\pm$ 0.13 & 27.47 $\pm$ 1.01 \\
+Shear & 50 & 8 & 0.957 & 6.96 $\pm$ 0.60 & 9.87 $\pm$ 3.64 & 4.82 $\pm$ 0.52 & 17.20 $\pm$ 1.31 \\
+Uniaxial & 55 & 8 & 1.43 & 4.94 $\pm$ 0.96 & 10.79 $\pm$ 3.90 & 1.50 $\pm$ 0.21 & 3.71 $\pm$ 0.42 \\
+Shear & 55 & 8 & 1.43 & 5.55 $\pm$ 0.85 & 10.03 $\pm$ 2.61 & 2.03 $\pm$ 0.17 & 6.05 $\pm$ 0.39 \\
+\hline
+All 16 runs & & & & 6.65 $\pm$ 0.05 & 12.80 $\pm$ 0.59 & 2.34 $\pm$ 0.09 & 7.43 $\pm$ 0.24 \\
+\hline\end{tabular}\end{table}

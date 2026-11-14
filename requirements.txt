@@ -1,0 +1,7 @@
+# versions used for the v9 runs; any recent versions should work
+python>=3.10
+torch>=2.0        # 2.14.1 used
+numpy>=1.24       # 2.5.3
+pandas>=2.0       # 3.0.5
+scipy>=1.10       # 1.18.1
+matplotlib>=3.7   # 3.11.2
