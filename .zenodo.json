@@ -1,0 +1,13 @@
+{
+  "title": "Opendis-ANN-Cyclic-Surrogate: DDD data, code and trained models of a constitutive surrogate learned from discrete dislocation dynamics (v1.1)",
+  "upload_type": "software",
+  "description": "Code, data (93 monotonic and 10 fully reversed OpenDiS DDD runs of an FCC crystal), trained networks and reproduce_v11.ipynb, which recomputes every model result of the revised manuscript IMMJ-D-26-00333.",
+  "creators": [
+    {"name": "Shankar, Ayush", "affiliation": "Indian Institute of Technology Delhi"},
+    {"name": "Shaw, Santosh Kumar", "affiliation": "Indian Institute of Technology Delhi"},
+    {"name": "Nayek, Rajdip", "affiliation": "Indian Institute of Technology Delhi"},
+    {"name": "Chatterjee, Sabyasachi", "affiliation": "Indian Institute of Technology Delhi"}
+  ],
+  "license": "MIT",
+  "keywords": ["discrete dislocation dynamics", "constitutive surrogate", "machine learning", "crystal plasticity", "OpenDiS"]
+}
