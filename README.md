@@ -15,7 +15,7 @@ Both receive the stress, the direction and magnitude of the stress rate in the c
 
 ## Reproducing the paper
 
-Open `reproduce_v11.ipynb` in Jupyter (from the repository root) or in Colab (badge above). With the supplied weights it rolls out all 12 models, rebuilds every table, the ablation figures and the journal figures, and compares  numbers quoted in the paper with the recomputed values (`check_claims_v11.csv`). About 4 minutes on 2 CPU cores; no GPU.
+Open `reproduce_v11.ipynb` in Jupyter (from the repository root) or in Colab (badge above). With the supplied weights it rolls out all 12 models, rebuilds every table, the ablation figures and the journal figures, and compares 199 values with the recomputed ones: the numbers quoted in the paper and the supplementary material, plus per-seed and equivariance checks with the recomputed values (`check_claims_v11.csv`). About 4 minutes on 2 CPU cores; no GPU.
 
 The same from a terminal:
 
@@ -28,9 +28,9 @@ for m in models_v11/full_noaug_s{42,75,120} models_v11_abl/{ep,rho,both}_s{42,75
 done
 python diagnostics_v11.py      # per-run errors, DDD-density diagnostic, grid dependence, plastic power, R2, epochs, runtime
 python ablation_v11.py         # Table 12 errors, Table S2, Figs. S1 and S2
-python evaluate_v11.py         # DDD curve of another network used as a prediction (Table 10)
+python evaluate_v11.py         # DDD curve of another network used as a prediction (Table 11)
 python extra_checks_v11.py     # loss scale, floor fraction, moving-average bound, constant-density baseline, R2 of Table 12, split manifest
-python journal_figs_v11.py     # figures of Section 5 (vector PDF)
+python journal_figs_v11.py     # Figs. 2 and 5-8 and the training histories (vector PDF)
 python check_claims_v11.py     # every model number of the paper; exits with 1 if any differs
 ```
 
@@ -41,7 +41,7 @@ python ann_orient.py --data data_v11 --out models_v11/full_noaug_s42 --seed 42  
 python ann_orient.py --data data_v11 --out models_v11_abl/rho_s42 --seed 42 --drop rho         # ablation: --drop ep | rho | both
 ```
 
-The defaults of `ann_orient.py` are those of the paper (`--split v11 --aug 0 --family all`). Retrained weights are not bit-identical to the supplied ones on another CPU or PyTorch build; the errors should agree with Table 11 to within the spread over training seeds.
+The defaults of `ann_orient.py` are those of the paper (`--split v11 --aug 0 --family all`). Retrained weights are not bit-identical to the supplied ones on another CPU or PyTorch build; the errors should agree with Table 12 (full surrogate) to within the spread over training seeds.
 
 ## Contents
 
@@ -51,9 +51,9 @@ monotonic_v11/
   ann_orient.py                data, split, canonical frame, training, rollout, evaluation (--drop for the ablation)
   diagnostics_v11.py           Sec. 5.2-5.7 numbers  -> diagnostics_v11.json, per_run_v11_table.csv (Table S1)
   ablation_v11.py              Table 12, Table S2, Figs. S1-S2 -> ablation_v11_table.csv, figs_ablation/
-  evaluate_v11.py              DDD reference between networks -> surrogate_vs_ddd_twins_v11.csv (Table 10)
+  evaluate_v11.py              DDD reference between networks -> surrogate_vs_ddd_twins_v11.csv (Table 11)
   extra_checks_v11.py          remaining numbers of Sec. 4-5 -> extra_checks_v11.json, split_manifest_v11.csv
-  journal_figs_v11.py          Figs. 2, 5-8 of the paper -> journal_figs_v11/*.pdf
+  journal_figs_v11.py          Figs. 2, 5-8 and training histories -> journal_figs_v11/*.pdf
   check_claims_v11.py          paper numbers vs recomputed values -> check_claims_v11.csv
   data_v11/                    93 monotonic DDD runs (raw OpenDiS output, one row per DDD step)
     seed1234_001/              68 runs on network 1234: uniaxial and pure shear along the cube axes (Table 2)
@@ -62,8 +62,8 @@ monotonic_v11/
     revision2/                 9 runs: 7 [111] runs (6 on network 99, 1 on 7) and 2 [001] runs on network 7
   models_v11/full_noaug_s{42,75,120}/        model of record (dpnet.pt, rhonet.pt, stats.json, history.json, logs)
   models_v11_abl/{ep,rho,both}_s{42,75,120}/ models without eps_eq, without log10 rho, without both
-NN_Codes/                      fully reversed surrogate (Sec. 4.11, 5.8) and DDD plots
-  cyclicr_v1.ipynb             five-input and four-input models, Fig. 9
+NN_Codes/                      fully reversed surrogate (Sec. 4.12, 5.8) and DDD plots
+  cyclicr_v1.ipynb             five-input and four-input models, Table 13, Fig. 9
   plot_fully_reversed.ipynb    DDD loop of the fully reversed run (Fig. 4)
   ddd_plastic_power.py         plastic power of the DDD data (Sec. 3.5, Fig. 1)
 OpenDisCodes/                  DDD drivers (OpenDiS/ExaDiS)
@@ -89,7 +89,7 @@ Columns: `step, time(s), dt(s), strain_eq, sigma_vm(Pa), s_xx(Pa), s_yy(Pa), s_z
 
 The DDD curve of the same path on another network differs from the run by 17.5 % ([111]) and 10.1 % (seed 7) in ε^p_eq.
 
-Fully reversed surrogate: errors on the external test run (2e7 MPa/s, ρ0 = 1.238e12 m^-2), seeds 42, 75 and 100.
+Fully reversed surrogate (Table 13): errors on the external test run (2e7 MPa/s, ρ0 = 1.238e12 m^-2), seeds 42, 75 and 100.
 
 | Inputs | ε^p_eq | ε^p_yy | ρ |
 |---|---|---|---|
@@ -100,7 +100,7 @@ To run it, open `NN_Codes/cyclicr_v1.ipynb` with `fullyreversedcyclicloading9run
 
 Fig. 1: `cd monotonic_v11/data_v11 && zip -qr ../../seed1234.zip seed1234_001 && cd ../.. && python NN_Codes/ddd_plastic_power.py seed1234.zip figures`.
 
-## Strain-driven material-point update (Sections 4.11 and 5.9)
+## Strain-driven material-point update (Sections 4.11 and 5.10)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shankar30065-debug/Opendis-ANN-Cyclic-Surrogate/blob/main/reproduce_point_v11.ipynb)
 
@@ -114,8 +114,8 @@ compared with DDD. No PyTorch is needed (the `.pt` weights are read directly); a
 cd monotonic_v11
 export PYTHONPATH=.
 python point_v11.py                  # integrator check, Algorithm 2 on all runs and seeds, time step, symmetry -> point_v11/
-python point_fig_v11.py              # Fig. 8 -> point_v11/fig_v11_strain_driven_point.{pdf,png}
-python point_check_claims_v11.py     # every quoted number vs recomputed -> point_check_claims_v11.csv (172 numbers)
+python point_fig_v11.py              # Fig. 10 -> point_v11/fig_v11_strain_driven_point.{pdf,png}
+python point_check_claims_v11.py     # 80 numbers quoted in the paper and 92 per-run values vs recomputed -> point_check_claims_v11.csv
 ```
 
 ```
@@ -123,8 +123,8 @@ reproduce_point_v11.ipynb          Jupyter / Colab notebook for this section
 monotonic_v11/
   point_lib_v11.py                 torch-free reader of the v11 weights; uses ann_orient.py's data, feature and normalisation code
   point_v11.py                     Algorithm 2 and its checks -> point_per_run.csv, point_summary.csv, point_traj.npz, point_checks_v11.json
-  point_fig_v11.py                 Fig. 8
-  point_check_claims_v11.py        Table 13, Fig. 8, Table S4, Sec. 4.11/5.9, abstract and conclusions vs recomputed values
+  point_fig_v11.py                 Fig. 10
+  point_check_claims_v11.py        Table 14, Fig. 10 and Sec. 5.10 (80 numbers) and the per-run errors (92 values, not printed in the paper) vs recomputed values
 ```
 
 ## Citation

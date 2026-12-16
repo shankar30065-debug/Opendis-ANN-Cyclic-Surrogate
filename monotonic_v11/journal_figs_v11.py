@@ -109,7 +109,7 @@ def fig2():
     return fig
 
 
-# Fig. 5: training histories
+# training histories (not a figure of the paper)
 def fig5():
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.3))
     for ax, net, title in ((axs[0], "dp", "Plastic-flow network"), (axs[1], "rho", "Density network")):
@@ -130,7 +130,7 @@ def fig5():
     return fig
 
 
-# Fig. 6: unseen [001] path
+# Fig. 5: unseen [001] path
 def fig6():
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.6))
     ru, rs = RUNS[("Uniaxial_55Mpa_6e13_1.43e12", 1234)], RUNS[("shear_55Mpa_6e13_1.43e12", 1234)]
@@ -144,7 +144,7 @@ def fig6():
     return fig
 
 
-# Fig. 8: unseen rate and density
+# Fig. 6: unseen rate and density
 def fig8():
     fig, axs = plt.subplots(2, 2, figsize=(W2, 4.4))
     ru, rs = RUNS[("Uniaxial_45Mpa_7.2e13_1.238e12", 1234)], RUNS[("shear_45Mpa_7.2e13_1.238e12", 1234)]
@@ -160,7 +160,7 @@ def fig8():
     return fig
 
 
-#Fig. 9: [111] path on three networks
+# Fig. 7: [111] path on three networks
 def fig9():
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.6))
     cols = {1234: BLUE, 99: ORANGE, 7: PURPLE}
@@ -174,7 +174,7 @@ def fig9():
     return fig
 
 
-#Fig. 10: seed-7 network
+# Fig. 8: seed-7 network
 def fig10():
     fig, axs = plt.subplots(1, 2, figsize=(W2, 2.6))
     for st, c in (("Uniaxial_40Mpa_8e13_1.43e12", BLUE), ("shear_40Mpa_8e13_1.43e12", ORANGE)):
@@ -192,8 +192,8 @@ def fig10():
     return fig
 
 
-FIGS = {"Fig2_architecture": fig2, "Fig5_training": fig5, "Fig6_unseen_path": fig6,
-        "Fig8_unseen_rate_density": fig8, "Fig9_111_three_networks": fig9, "Fig10_seed7_network": fig10}
+FIGS = {"Fig2_architecture": fig2, "training_histories": fig5, "Fig5_unseen_path": fig6,
+        "Fig6_unseen_rate_density": fig8, "Fig7_111_three_networks": fig9, "Fig8_seed7_network": fig10}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

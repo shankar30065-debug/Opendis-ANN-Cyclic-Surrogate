@@ -27,24 +27,24 @@ def both(where, get, m, s, dec=2):
     a, b = ms(get); claim(where + " mean", m, a, dec); claim(where + " std", s, b, dec)
 
 
-# Table 11 and abstract: unseen [001] paths
+# Table 12 (full surrogate), Sec. 5.7 and abstract: unseen [001] paths; per-seed values are checks, not printed in the paper
 for s, e, f, fi, r in ((42, 11.98, 11.78, 2.10, 2.50), (75, 10.79, 10.60, 2.22, 2.41), (120, 12.96, 12.97, 2.49, 2.34)):
     for k, p in (("ep_all", e), ("ep_floor", f), ("ep_by_final", fi), ("rho", r)):
-        claim(f"Table 11 seed {s} {k}", p, 100 * res[s]["test001"][k], 2)
+        claim(f"per-seed check (not printed) seed {s} {k}", p, 100 * res[s]["test001"][k], 2)
 for k, m, s in (("ep_all", 11.91, 1.08), ("ep_floor", 11.78, 1.19), ("ep_by_final", 2.27, 0.20), ("rho", 2.42, 0.08)):
-    both(f"Table 11 {k}", lambda q, k=k: res[q]["test001"][k], m, s)
+    both(f"Table 12 / Sec. 5.7 {k}", lambda q, k=k: res[q]["test001"][k], m, s)
 # other sets
 for st, k, m, s in (("val", "ep_all", 6.89, 1.48), ("val", "rho", 1.98, 0.06), ("realization", "ep_all", 9.96, 1.09),
                     ("realization", "rho", 2.64, 0.11), ("test111", "ep_all", 13.06, 1.94), ("test111", "rho", 2.31, 0.17),
                     ("interp001", "ep_all", 13.60, 0.66)):
     both(f"{st} {k}", lambda q, st=st, k=k: res[q][st][k], m, s)
-claim("train111 ep_all mean", 11.50, ms(lambda q: res[q]["train111"]["ep_all"])[0], 2)
+claim("Table S1 train111 ep_all mean", 11.50, ms(lambda q: res[q]["train111"]["ep_all"])[0], 2)
 # Sec. 5.6 equivariance
 both("rotated [001] without frame", lambda q: res[q]["test001_rotated"]["ep_all"], 54.87, 1.85)
 for q in SEEDS:
     for st in ("test001", "test111"):
         for k in ("ep_all", "rho"):
-            claim(f"{st}_rotated_canon = {st}, seed {q}, {k}", round(100 * res[q][st][k], 6),
+            claim(f"equivariance check (not printed): {st}_rotated_canon = {st}, seed {q}, {k}", round(100 * res[q][st][k], 6),
                   100 * res[q][f"{st}_rotated_canon"][k], 6)
 claim("rotated [111] without frame, seed 42, ep", 39.6, 100 * res[42]["test111_rotated"]["ep_all"], 1)
 claim("rotated [111] without frame, seed 42, rho", 20.3, 100 * res[42]["test111_rotated"]["rho"], 1)
@@ -62,7 +62,7 @@ claim("negative plastic power steps", 0, D["plastic_power_negative_steps"][0], 0
 claim("plastic power steps checked", 104895, D["plastic_power_negative_steps"][1], 0)
 claim("largest [001] test error (uniaxial 30 MPa)", 16.0,
       T.loc[("test", "Uniaxial_30Mpa_6e13_1.43e12", 1234), ("ep_all", "mean")], 1)
-# Table 8 and Sec. 5.2
+# Table 9 and Sec. 5.2
 paper_r2 = {"train": [0.968, 0.944, 0.971, 0.930, 0.930, 0.981, 0.954, 0.967, 0.665],
             "val": [0.977, 0.982, 0.986, -0.444, 0.678, 0.883, 0.677, 0.978, None],
             "test001": [0.974, 0.879, 0.950, -0.204, 0.401, 0.968, 0.661, 0.943, 0.676],
@@ -71,7 +71,7 @@ keys = ["Dxx", "Dyy", "Dzz", "Dyz", "Dxz", "Dxy", "unweighted", "variance_weight
 for st, vals in paper_r2.items():
     for k, p in zip(keys, vals):
         if p is not None:
-            claim(f"Table 8 R2 {st} {k}", p, D["r2_seed42"][st][k], 3)
+            claim(f"Table 9 R2 {st} {k}", p, D["r2_seed42"][st][k], 3)
 for s, p in ((42, 65), (75, 103), (120, 103)):
     claim(f"best epoch DpNet seed {s}", p, D["best_epoch"][str(s)]["dp"], 0)
 claim("best epoch RhoNet seed 42", 438, D["best_epoch"]["42"]["rho"], 0)
@@ -79,19 +79,19 @@ claim("21-point moving average R2 (%)", 75, 100 * X["moving_average_21_R2_train"
 claim("constant-density baseline (%)", 22.4, X["constant_rho_baseline_test001_pct"], 1)
 claim("s_bar (1/s)", 1985, X["s_bar"], 0)
 claim("training samples", 70000, X["n_train_samples"], 0)
-claim("points below floor, mean (%)", 8.8, X["below_floor_test001"]["mean"], 1)
+claim("Sec. 4.9 points below floor, mean (%; quoted as about 9 %)", 8.8, X["below_floor_test001"]["mean"], 1)
 claim("points below floor, min (%)", 4.8, X["below_floor_test001"]["min"], 1)
 claim("points below floor, max (%)", 15.1, X["below_floor_test001"]["max"], 1)
 claim("trace / |Dp| below 0.2 %", 1, X["trace_over_norm_pct"] < 0.2, 0)
 for k, p in (("train", 70), ("val", 8), ("test", 8), ("interp", 2), ("realization", 2), ("test111", 3)):
     claim(f"runs in {k}", p, X["n_runs"][k], 0)
-# Table 9
+# Table 10
 for stem, vals in (("Uniaxial_45Mpa_7.2e13_1.238e12", (11.09, 1.97, 19.87, 4.09, 1.46, 0.50, 5.04, 1.39)),
                    ("shear_45Mpa_7.2e13_1.238e12", (16.11, 0.65, 24.97, 1.69, 1.61, 0.13, 9.40, 1.01))):
     r = T.loc[("interp", stem, 1234)]
     for (m, s), p in zip([(a, b) for a in ("ep_all", "ep_max", "rho", "rho_max") for b in ("mean", "std")], vals):
-        claim(f"Table 9 {stem.split('_')[0]} {m} {s}", p, r[(m, s)], 2)
-# Table 10
+        claim(f"Table 10 {stem.split('_')[0]} {m} {s}", p, r[(m, s)], 2)
+# Table 11
 for stem, seed, p in (("U111_60Mpa_10.8e13_1.238e12_s1234", 1234, (13.9, 1.2, 13.2, 4.1)),
                       ("U111_60Mpa_10.8e13_1.238e12_s7", 7, (13.2, 4.1, 26.1, 3.2)),
                       ("U111_60Mpa_10.8e13_1.238e12_s99", 99, (12.0, 1.6, 13.2, 3.3)),
@@ -99,7 +99,7 @@ for stem, seed, p in (("U111_60Mpa_10.8e13_1.238e12_s1234", 1234, (13.9, 1.2, 13
                       ("shear_40Mpa_8e13_1.43e12_s7", 7, (10.0, 2.6, 10.7, 6.8))):
     r = C[(C.stem == stem) & (C.seed == seed)].iloc[0]
     for k, v in zip(("v11_ep_all", "v11_rho", "DDD_ep_all", "DDD_rho"), p):
-        claim(f"Table 10 {stem} {k}", v, r[k], 1)
+        claim(f"Table 11 {stem} {k}", v, r[k], 1)
 y = C[C.set == "test111"]; z = C[C.set == "realization"]
 claim("DDD between networks, [111], ep", 17.5, y.DDD_ep_all.mean(), 1)
 claim("DDD between networks, [111], rho", 3.5, y.DDD_rho.mean(), 1)

@@ -1,5 +1,5 @@
 {
-  "title": "Opendis-ANN-Cyclic-Surrogate: DDD data, code and trained models of a constitutive surrogate learned from discrete dislocation dynamics (v1.2)",
+  "title": "Opendis-ANN-Cyclic-Surrogate: DDD data, code and trained models of a constitutive surrogate learned from discrete dislocation dynamics (v1.3)",
   "upload_type": "software",
   "description": "Code, data (93 monotonic and 10 fully reversed OpenDiS DDD runs of an FCC crystal), trained networks and reproduce_v11.ipynb, which recomputes every model result of the revised manuscript IMMJ-D-26-00333.",
   "creators": [
