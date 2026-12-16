@@ -2,3 +2,5 @@ __pycache__/
 .ipynb_checkpoints/
 *.zip
 monotonic_v11/models_retrained/
+monotonic_v11/point_v11/
+monotonic_v11/point_check_claims_v11.csv
