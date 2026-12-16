@@ -100,6 +100,33 @@ To run it, open `NN_Codes/cyclicr_v1.ipynb` with `fullyreversedcyclicloading9run
 
 Fig. 1: `cd monotonic_v11/data_v11 && zip -qr ../../seed1234.zip seed1234_001 && cd ../.. && python NN_Codes/ddd_plastic_power.py seed1234.zip figures`.
 
+## Strain-driven material-point update (Sections 4.11 and 5.9)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shankar30065-debug/Opendis-ANN-Cyclic-Surrogate/blob/main/reproduce_point_v11.ipynb)
+
+The trained v11 networks, unchanged, are used as the material-point update of an explicit, strain-driven scheme
+(Algorithm 2): at each step the networks give the plastic rate of deformation and d log10 ρ/dt from the current
+stress and state, and Hooke's law turns the elastic part of the imposed strain increment into the new stress.
+Each validation and test run is driven by its own DDD strain history, and the computed stress and density are
+compared with DDD. No PyTorch is needed (the `.pt` weights are read directly); about 30 s on 2 CPU cores.
+
+```
+cd monotonic_v11
+export PYTHONPATH=.
+python point_v11.py                  # integrator check, Algorithm 2 on all runs and seeds, time step, symmetry -> point_v11/
+python point_fig_v11.py              # Fig. 8 -> point_v11/fig_v11_strain_driven_point.{pdf,png}
+python point_check_claims_v11.py     # every quoted number vs recomputed -> point_check_claims_v11.csv (172 numbers)
+```
+
+```
+reproduce_point_v11.ipynb          Jupyter / Colab notebook for this section
+monotonic_v11/
+  point_lib_v11.py                 torch-free reader of the v11 weights; uses ann_orient.py's data, feature and normalisation code
+  point_v11.py                     Algorithm 2 and its checks -> point_per_run.csv, point_summary.csv, point_traj.npz, point_checks_v11.json
+  point_fig_v11.py                 Fig. 8
+  point_check_claims_v11.py        Table 13, Fig. 8, Table S4, Sec. 4.11/5.9, abstract and conclusions vs recomputed values
+```
+
 ## Citation
 
 If you use this code or data, please cite the paper above.
