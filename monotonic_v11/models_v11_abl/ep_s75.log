@@ -1,0 +1,26 @@
+{'train': 70, 'val': 8, 'test': 8, 'interp': 2, 'realization': 2, 'test111': 3}
+DpNet in=14 params=76421
+  [dp] epoch    1 train=0.32869 val=0.23047 best=0.23047 1s
+  [dp] epoch  100 train=0.11155 val=0.11263 best=0.11153 74s
+  [dp] epoch  200 train=0.10034 val=0.11506 best=0.10488 146s
+  [dp] epoch  300 train=0.09759 val=0.12265 best=0.10488 218s
+  [dp] stop at 369, best val=0.10488 @ 119, 266s
+RhoNet params=28801
+  [rho] epoch    1 train=0.30854 val=0.19759 best=0.19759 0s
+  [rho] epoch  100 train=0.15283 val=0.12928 best=0.12893 45s
+  [rho] epoch  200 train=0.14661 val=0.11866 best=0.11858 90s
+  [rho] epoch  300 train=0.14652 val=0.11863 best=0.11831 136s
+  [rho] epoch  400 train=0.14628 val=0.11853 best=0.11790 181s
+  [rho] epoch  500 train=0.14603 val=0.11819 best=0.11772 229s
+  [rho] epoch  600 train=0.14598 val=0.11837 best=0.11772 270s
+  [rho] stop at 699, best val=0.11772 @ 449, 311s
+RESULT test001          ep_all= 10.12%  ep_floor= 10.00%  ep_by_final= 1.84%  rho= 2.46%
+RESULT interp001        ep_all= 11.32%  ep_floor= 11.34%  ep_by_final= 1.97%  rho= 1.36%
+RESULT test111          ep_all= 15.02%  ep_floor= 14.89%  ep_by_final= 3.24%  rho= 2.18%
+RESULT realization      ep_all=  8.20%  ep_floor=  8.26%  ep_by_final= 1.44%  rho= 2.20%
+RESULT val              ep_all=  6.89%  ep_floor=  6.60%  ep_by_final= 1.35%  rho= 1.26%
+RESULT train111         ep_all= 12.59%  ep_floor= 11.37%  ep_by_final= 2.08%  rho= 2.52%
+RESULT test001_rotated  ep_all= 57.22%  ep_floor= 58.13%  ep_by_final=17.19%  rho=31.98%
+RESULT test001_rotated_canon ep_all= 10.12%  ep_floor= 10.00%  ep_by_final= 1.84%  rho= 2.46%
+RESULT test111_rotated  ep_all= 50.72%  ep_floor= 45.63%  ep_by_final= 9.42%  rho=22.12%
+RESULT test111_rotated_canon ep_all= 15.02%  ep_floor= 14.89%  ep_by_final= 3.24%  rho= 2.18%

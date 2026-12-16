@@ -1,5 +1,4 @@
 __pycache__/
-*.pyc
-_data/
-_grid/
 .ipynb_checkpoints/
+*.zip
+monotonic_v11/models_retrained/
