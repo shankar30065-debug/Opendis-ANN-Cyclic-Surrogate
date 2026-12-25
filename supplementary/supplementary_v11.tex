@@ -1,0 +1,83 @@
+% Supplementary Material for IMMJ-D-26-00333 (v11 surrogate).
+% Compile as its own document; upload Fig files ablation_errors.png and ablation_rollouts_rho0.png next to it.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,float}
+\usepackage[T1]{fontenc}
+\providecommand{\botrule}{\bottomrule}
+
+% S-numbering for everything in this document
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{Supplementary Material\\[4pt]\large A constitutive surrogate for plastic flow and dislocation-density evolution learned from discrete dislocation dynamics}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Errors of the individual test runs}
+Table~\ref{tab:S1} gives the rollout errors of every test run of the main text (error measures as defined in Appendix A).
+
+\begin{table}[H]
+\caption{Rollout errors (\%) of each test run, fully coupled rollout, mean $\pm$ standard deviation over seeds 42, 75 and 120: mean and maximum relative error in $\varepsilon^p_{eq}$ (maximum over points with $\varepsilon^p_{eq} \geq \varepsilon_{floor}$) and in $\rho$. Run: loading, target stress (MPa), stress rate (Pa/s), $\rho_0$ label (m$^{-2}$), network seed (1234 unless stated).}
+\label{tab:S1}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Set & Run & $\bar e_{\varepsilon^p_{eq}}$ & $\hat e_{\varepsilon^p_{eq}}$ & $\bar e_\rho$ & $\hat e_\rho$ \\
+\midrule
+rate, $\rho_0$ & uniaxial 45 7.2e13, 1.238e12 & 11.09 $\pm$ 1.97 & 19.87 $\pm$ 4.09 & 1.46 $\pm$ 0.50 & 5.04 $\pm$ 1.39 \\
+rate, $\rho_0$ & shear 45 7.2e13, 1.238e12 & 16.11 $\pm$ 0.65 & 24.97 $\pm$ 1.69 & 1.61 $\pm$ 0.13 & 9.40 $\pm$ 1.01 \\
+new network & uniaxial 40 8e13, 1.43e12, s7 & 9.90 $\pm$ 2.12 & 24.76 $\pm$ 4.72 & 2.64 $\pm$ 0.37 & 6.82 $\pm$ 0.93 \\
+new network & shear 40 8e13, 1.43e12, s7 & 10.03 $\pm$ 1.20 & 17.12 $\pm$ 1.31 & 2.64 $\pm$ 0.21 & 7.78 $\pm$ 0.26 \\
+unseen path & uniaxial 30 6e13, 1.43e12 & 15.98 $\pm$ 2.61 & 25.64 $\pm$ 4.94 & 1.84 $\pm$ 0.27 & 4.00 $\pm$ 0.16 \\
+unseen path & uniaxial 40 6e13, 1.43e12 & 11.32 $\pm$ 2.04 & 25.89 $\pm$ 5.29 & 1.69 $\pm$ 0.31 & 3.81 $\pm$ 0.09 \\
+unseen path & uniaxial 50 6e13, 1.43e12 & 13.76 $\pm$ 1.64 & 22.82 $\pm$ 4.20 & 2.30 $\pm$ 0.35 & 7.54 $\pm$ 1.77 \\
+unseen path & uniaxial 55 6e13, 1.43e12 & 10.36 $\pm$ 1.53 & 28.35 $\pm$ 4.72 & 3.00 $\pm$ 0.80 & 8.14 $\pm$ 2.20 \\
+unseen path & shear 30 6e13, 1.43e12 & 12.45 $\pm$ 1.71 & 19.85 $\pm$ 1.03 & 2.38 $\pm$ 0.37 & 4.26 $\pm$ 0.60 \\
+unseen path & shear 40 6e13, 1.43e12 & 9.97 $\pm$ 1.14 & 14.85 $\pm$ 1.82 & 1.48 $\pm$ 0.27 & 3.47 $\pm$ 0.38 \\
+unseen path & shear 50 6e13, 1.43e12 & 9.88 $\pm$ 0.81 & 15.24 $\pm$ 1.31 & 3.26 $\pm$ 0.21 & 7.19 $\pm$ 0.50 \\
+unseen path & shear 55 6e13, 1.43e12 & 11.54 $\pm$ 0.69 & 17.90 $\pm$ 0.75 & 3.42 $\pm$ 0.29 & 9.64 $\pm$ 1.99 \\
+$[111]$ path & $[111]$ 60 10.8e13, 1.238e12, s1234 & 13.92 $\pm$ 3.17 & 17.52 $\pm$ 1.87 & 1.21 $\pm$ 0.17 & 3.67 $\pm$ 0.43 \\
+$[111]$ path & $[111]$ 60 10.8e13, 1.238e12, s7 & 13.25 $\pm$ 0.58 & 27.25 $\pm$ 3.14 & 4.15 $\pm$ 0.67 & 10.57 $\pm$ 1.08 \\
+$[111]$ path & $[111]$ 60 10.8e13, 1.238e12, s99 & 12.02 $\pm$ 3.20 & 22.71 $\pm$ 3.59 & 1.56 $\pm$ 0.29 & 4.13 $\pm$ 0.72 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{State-variable ablation on every held-out set}
+Table~\ref{tab:S2} and Fig.~\ref{fig:S1} extend the ablation of the main text to every held-out set; Fig.~\ref{fig:S2} shows rollouts at low, intermediate and high initial density.
+
+\begin{table}[H]
+\caption{Mean rollout errors (\%, $\bar e_{\varepsilon^p_{eq}}$ / $\bar e_\rho$) of the full and reduced surrogates on every held-out set, mean over seeds 42, 75 and 120; number of runs in brackets; $\rho_0$ in $10^{12}$\,m$^{-2}$. Standard deviations over seeds are shown in Fig.~\ref{fig:S1}.}
+\label{tab:S2}
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Set & full & without $\varepsilon^p_{eq}$ & without $\ell_\rho$ & without both \\
+\midrule
+$[001]$ unseen paths (test), $\rho_0$ 1.43 (8) & 11.91 / 2.42 & 10.31 / 2.30 & 7.14 / 2.43 & 9.56 / 1.98 \\
+$[111]$ path, 3 networks (test), $\rho_0$ 1.16--1.24 (3) & 13.06 / 2.31 & 14.40 / 2.20 & 12.99 / 3.21 & 15.75 / 2.87 \\
+$[001]$ seed-7 network (test), $\rho_0$ 1.40 (2) & 9.96 / 2.64 & 8.28 / 2.45 & 8.35 / 3.20 & 8.95 / 3.77 \\
+$[001]$ rate and density (test), $\rho_0$ 1.24 (2) & 13.60 / 1.54 & 11.01 / 1.47 & 9.21 / 2.95 & 11.68 / 2.24 \\
+low $\rho_0$ 0.96 (validation) (3) & 9.10 / 2.22 & 7.87 / 1.64 & 17.34 / 11.50 & 19.73 / 10.50 \\
+high $\rho_0$ 2.02--2.06 (validation) (5) & 5.56 / 1.83 & 6.09 / 1.20 & 11.40 / 10.57 & 12.24 / 11.44 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{ablation_errors.png}
+\caption{Rollout errors of the full and reduced surrogates on every held-out set (dots: seeds 42, 75, 120; bars: mean). Shaded: validation runs at the lowest and highest initial density.}
+\label{fig:S1}
+\end{figure}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{ablation_rollouts_rho0.png}
+\caption{Rollouts (seed 42) of the full surrogate and of the surrogates without $\ell_\rho$ and without both state variables at low, intermediate and high initial density; black: DDD.}
+\label{fig:S2}
+\end{figure}
+
+\end{document}
