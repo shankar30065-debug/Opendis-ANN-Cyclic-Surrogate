@@ -11,7 +11,7 @@ import ann_orient as A
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "journal_figs_v11"
-W2 = 174 / 25.4                     # double-column width, inches
+W2 = 131 / 25.4                     # printed text width of the manuscript (131 mm), inches
 SEEDS = (42, 75, 120)
 MAIN = HERE / "models_v11" / "full_noaug_s42"
 # Okabe-Ito colours (colour-vision safe)
@@ -21,8 +21,8 @@ plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
     "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans", "mathtext.it": "Liberation Sans:italic",
     "mathtext.bf": "Liberation Sans:bold",
-    "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7,
-    "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.linewidth": 0.6,
+    "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 8,
+    "xtick.labelsize": 8, "ytick.labelsize": 8, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 3, "ytick.major.size": 3,
     "xtick.direction": "out", "ytick.direction": "out",
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
@@ -72,40 +72,37 @@ def finish(axs):
 
 # Fig. 2: architecture
 def fig2():
-    fig, ax = plt.subplots(figsize=(W2, 2.55))
-    ax.set_xlim(0, 100); ax.set_ylim(-3, 37); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(W2, 3.0))
+    ax.set_xlim(0, 100); ax.set_ylim(-3, 39); ax.axis("off")
+    FS = 7.5
 
-    def box(x, y, w, h, text, fc="white", fs=7.5):
+    def box(x, y, w, h, text, fc="white"):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.2", fc=fc, ec="0.25", lw=0.8))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, linespacing=1.4)
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=FS, linespacing=1.35)
 
     def arrow(p, q):
-        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=8, lw=0.8, color="0.25",
-                                     shrinkA=0, shrinkB=0))
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=8, lw=0.8, color="0.25", shrinkA=0, shrinkB=0))
 
-    box(0.5, 6, 24.5, 26, "Inputs (15), crystal frame\n\n"
+    box(0.5, 5, 25, 30, "Inputs (15)\ncrystal frame\n\n"
         r"stress $\boldsymbol{\sigma}$ (6) / 55 MPa" "\n"
         r"rate direction $\hat{\mathbf{d}}$ (6)" "\n"
         r"$\log_{10}|\dot{\boldsymbol{\sigma}}|_{vm}-13.76$" "\n"
-        r"$\log_{10}\rho-12$" "\n" + EPS + r"$\,/\,\varepsilon_{\max}$", fs=7)
-    ax.text(12.75, 7.2, r"$\hat{\mathbf{d}}=\dot{\boldsymbol{\sigma}}/|\dot{\boldsymbol{\sigma}}|_{vm}$",
-            ha="center", va="bottom", fontsize=7, color="0.3")
-    box(28, 13.5, 10, 11, "canonical\ncube frame\n" r"$\mathbf{Q}^{\ast}(\hat{\mathbf{d}})$", fc="#f2f2f2", fs=7)
-    box(41.5, 21, 20, 10.5, "Plastic-flow network\n15–128–256–128–64–5\n76 549 parameters", fc="#dbe9f6", fs=7)
-    box(41.5, 6.5, 20, 10.5, "Density network\n15–128–128–64–32–1\n28 929 parameters", fc="#fbe8cf", fs=7)
-    box(65, 21, 17, 10.5, r"$\mathbf{D}^{p}$: 5 outputs" "\n" r"$D^{p}_{zz}=-D^{p}_{xx}-D^{p}_{yy}$" "\n"
-        r"rotated back by $\mathbf{Q}^{\ast\mathrm{T}}$", fs=7)
-    box(65, 6.5, 17, 10.5, r"$\mathrm{d}\log_{10}\rho/\mathrm{d}t$", fs=7)
-    box(85.5, 9, 14, 20, "explicit\ntime step\n\n" + EPS + "\n" r"$\log_{10}\rho$", fs=7)
-    arrow((25.4, 19), (27.6, 19))
-    arrow((38.4, 20.5), (41.1, 26)); arrow((38.4, 17.5), (41.1, 12))
-    arrow((61.9, 26.2), (64.6, 26.2)); arrow((61.9, 11.7), (64.6, 11.7))
-    arrow((82.4, 25), (85.1, 22)); arrow((82.4, 13), (85.1, 16))
-    ax.plot([92.5, 92.5, 12.75], [8.6, 1.5, 1.5], color="0.25", lw=0.8)
-    arrow((12.75, 1.5), (12.75, 5.6))
-    ax.text(52, 0.6, "state (" + EPS + r", $\log_{10}\rho$) fed back at every step: fully coupled rollout",
-            ha="center", va="top", fontsize=7)
-    ax.text(51.5, 35.5, "both networks: SiLU activation, dropout 0.05", ha="center", fontsize=7, color="0.3")
+        r"$\log_{10}\rho-12$" "\n" + EPS + r"$\,/\,\varepsilon_{\max}$" "\n\n"
+        r"$\hat{\mathbf{d}}=\dot{\boldsymbol{\sigma}}/|\dot{\boldsymbol{\sigma}}|_{vm}$")
+    box(29, 14.5, 11, 11, "canonical\ncube\nframe\n" r"$\mathbf{Q}^{\ast}(\hat{\mathbf{d}})$", fc="#f2f2f2")
+    box(44, 21, 36, 14, "Plastic-flow network $F_1$\n15–128–256–128–64–5\n76 549 parameters\n"
+        r"output $\mathbf{D}^{p}$ (5); $D^{p}_{zz}=-D^{p}_{xx}-D^{p}_{yy}$" "\n" r"rotated back by $\mathbf{Q}^{\ast\mathrm{T}}$", fc="#dbe9f6")
+    box(44, 5, 36, 12, "Density network $F_2$\n15–128–128–64–32–1\n28 929 parameters\n"
+        r"output $\mathrm{d}\log_{10}\rho/\mathrm{d}t$", fc="#fbe8cf")
+    box(84, 10, 15.5, 20, "explicit\ntime step\n\n" + EPS + "\n" r"$\log_{10}\rho$")
+    arrow((25.9, 20), (28.6, 20))
+    arrow((40.4, 22), (43.6, 27)); arrow((40.4, 18), (43.6, 12))
+    arrow((80.4, 27), (83.6, 24)); arrow((80.4, 12), (83.6, 16))
+    ax.plot([91.75, 91.75, 13], [9.6, 1.0, 1.0], color="0.25", lw=0.8)
+    arrow((13, 1.0), (13, 4.6))
+    ax.text(52, 0.2, "state (" + EPS + r", $\log_{10}\rho$) fed back at every step: fully coupled rollout",
+            ha="center", va="top", fontsize=FS)
+    ax.text(62, 37.6, "both networks: SiLU activation, dropout 0.05", ha="center", fontsize=FS, color="0.3")
     return fig
 
 
@@ -183,10 +180,10 @@ def fig10():
         axs[1].plot(r["ep"] * 100, 10 ** r["log10rho"] / 1e12, color=GREY, lw=0.9, zorder=0)
         pair(axs[0], axs[1], RUNS[(st + "_s7", 7)], "realization", c)
     axs[0].set_ylabel("Applied stress (MPa)"); axs[1].set_ylabel(RHO); finish(axs)
-    axs[0].legend(handles=style_keys([Line2D([], [], color=BLUE, lw=1.3, label=r"uniaxial $\sigma_{zz}$, seed 7"),
-                                      Line2D([], [], color=ORANGE, lw=1.3, label=r"shear $\tau_{xy}$, seed 7"),
-                                      Line2D([], [], color=GREY, lw=0.9, label="DDD, training network (seed 1234)")]),
-                  loc="lower right")
+    axs[0].legend(handles=[Line2D([], [], color=BLUE, lw=1.3, label=r"uniaxial $\sigma_{zz}$, seed 7"),
+                           Line2D([], [], color=ORANGE, lw=1.3, label=r"shear $\tau_{xy}$, seed 7"),
+                           Line2D([], [], color=GREY, lw=0.9, label="DDD, seed 1234 (training)")], loc="lower right")
+    axs[1].legend(handles=style_keys(), loc="lower right")
     letter(axs[0], "a"); letter(axs[1], "b")
     fig.tight_layout(w_pad=2.5)
     return fig

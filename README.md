@@ -27,7 +27,7 @@ for m in models_v11/full_noaug_s{42,75,120} models_v11_abl/{ep,rho,both}_s{42,75
   python ann_orient.py --data data_v11 --out $m --family all --aug 0 --split v11 --eval_only 1
 done
 python diagnostics_v11.py      # per-run errors, DDD-density diagnostic, grid dependence, plastic power, R2, epochs, runtime
-python ablation_v11.py         # Table 12 errors, Table S2, Figs. S1 and S2
+python ablation_v11.py         # Table 12 errors, Table S-II, Figs. S-1 and S-2
 python evaluate_v11.py         # DDD curve of another network used as a prediction (Table 11)
 python extra_checks_v11.py     # loss scale, floor fraction, moving-average bound, constant-density baseline, R2 of Table 12, split manifest
 python journal_figs_v11.py     # Figs. 2 and 5-8 and the training histories (vector PDF)
@@ -49,8 +49,8 @@ The defaults of `ann_orient.py` are those of the paper (`--split v11 --aug 0 --f
 reproduce_v11.ipynb            Jupyter / Colab notebook: reproduces Sections 4-5 (monotonic surrogate)
 monotonic_v11/
   ann_orient.py                data, split, canonical frame, training, rollout, evaluation (--drop for the ablation)
-  diagnostics_v11.py           Sec. 5.2-5.7 numbers  -> diagnostics_v11.json, per_run_v11_table.csv (Table S1)
-  ablation_v11.py              Table 12, Table S2, Figs. S1-S2 -> ablation_v11_table.csv, figs_ablation/
+  diagnostics_v11.py           Sec. 5.2-5.7 numbers  -> diagnostics_v11.json, per_run_v11_table.csv (Table S-I)
+  ablation_v11.py              Table 12, Table S-II, Figs. S-1, S-2 -> ablation_v11_table.csv, figs_ablation/
   evaluate_v11.py              DDD reference between networks -> surrogate_vs_ddd_twins_v11.csv (Table 11)
   extra_checks_v11.py          remaining numbers of Sec. 4-5 -> extra_checks_v11.json, split_manifest_v11.csv
   journal_figs_v11.py          Figs. 2, 5-8 and training histories -> journal_figs_v11/*.pdf

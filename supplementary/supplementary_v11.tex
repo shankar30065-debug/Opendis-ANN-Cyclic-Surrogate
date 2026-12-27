@@ -7,18 +7,20 @@
 \providecommand{\botrule}{\bottomrule}
 
 % S-numbering for everything in this document
-\renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S-\Roman{table}}
+\renewcommand{\thefigure}{S-\arabic{figure}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S\arabic{equation}}
 
-\title{Supplementary Material\\[4pt]\large A constitutive surrogate for plastic flow and dislocation-density evolution learned from discrete dislocation dynamics}
+\title{\normalsize Supplementary Material for:\\[6pt]\Large A constitutive surrogate for plastic flow and dislocation-density evolution learned from discrete dislocation dynamics\\[6pt]\normalsize \textit{Integrating Materials and Manufacturing Innovation}}
+\author{Ayush Shankar, Santosh Kumar Shaw, Rajdip Nayek, Sabyasachi Chatterjee\thanks{Corresponding author: sabyasachi@am.iitd.ac.in}\\[4pt]
+\small Department of Applied Mechanics, Indian Institute of Technology Delhi, New Delhi 110016, India}
 \date{}
 \begin{document}
 \maketitle
 
 \section{Errors of the individual test runs}
-Table~\ref{tab:S1} gives the rollout errors of every test run of the main text (error measures as defined in Appendix A).
+Supplementary Table~\ref{tab:S1} gives the rollout errors of every test run of the main text (error measures as defined in Appendix A).
 
 \begin{table}[H]
 \caption{Rollout errors (\%) of each test run, fully coupled rollout, mean $\pm$ standard deviation over seeds 42, 75 and 120: mean and maximum relative error in $\varepsilon^p_{eq}$ (maximum over points with $\varepsilon^p_{eq} \geq \varepsilon_{floor}$) and in $\rho$. Run: loading, target stress (MPa), stress rate (Pa/s), $\rho_0$ label (m$^{-2}$), network seed (1234 unless stated).}
@@ -48,7 +50,7 @@ $[111]$ path & $[111]$ 60 10.8e13, 1.238e12, s99 & 12.02 $\pm$ 3.20 & 22.71 $\pm
 \end{table}
 
 \section{State-variable ablation on every held-out set}
-Table~\ref{tab:S2} and Fig.~\ref{fig:S1} extend the ablation of the main text to every held-out set; Fig.~\ref{fig:S2} shows rollouts at low, intermediate and high initial density.
+Supplementary Table~\ref{tab:S2} and supplementary Fig.~\ref{fig:S1} extend the ablation of the main text to every held-out set; supplementary Fig.~\ref{fig:S2} shows rollouts at low, intermediate and high initial density.
 
 \begin{table}[H]
 \caption{Mean rollout errors (\%, $\bar e_{\varepsilon^p_{eq}}$ / $\bar e_\rho$) of the full and reduced surrogates on every held-out set, mean over seeds 42, 75 and 120; number of runs in brackets; $\rho_0$ in $10^{12}$\,m$^{-2}$. Standard deviations over seeds are shown in Fig.~\ref{fig:S1}.}
